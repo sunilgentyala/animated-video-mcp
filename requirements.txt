@@ -1,0 +1,4 @@
+# Compatible ranges, not a reproducibility lockfile.
+Pillow>=10,<13
+mcp>=1.28,<2
+uvicorn>=0.30,<1

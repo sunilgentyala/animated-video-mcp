@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sunil-animated-video-mcp"
+version = "0.1.0"
+description = "Original local motion-graphics renderer and MCP job service"
+requires-python = ">=3.11"
+authors = [{name = "Sunil Gentyala"}]
+dependencies = ["Pillow>=10,<13", "mcp>=1.28,<2", "uvicorn>=0.30,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+video-tool = "video_tool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["video_tool*"]
