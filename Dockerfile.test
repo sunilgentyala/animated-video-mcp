@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 VIDEO_DATA=/tmp/video-test-data
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core tini \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY pyproject.toml requirements.txt ./
+COPY video_tool ./video_tool
+RUN pip install --no-cache-dir . \
+    && useradd --uid 10001 --create-home tester
+COPY tests ./tests
+USER tester
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]
