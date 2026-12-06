@@ -1,18 +1,43 @@
 <div align="center">
-<img src="docs/assets/banner.svg" alt="Animated Video MCP — Plan. Animate. Verify. Deliver." width="100%" />
+<img src="docs/assets/banner.svg" alt="Animated Video MCP: Plan. Animate. Verify. Deliver." width="100%" />
 
 # Animated Video MCP
 
-Original Python motion graphics with approval, verification, and MCP job tools.
+**Original Python motion graphics with owner approval, media verification, and MCP job tools.**
+
+[![Docker tests](https://github.com/sunilgentyala/animated-video-mcp/actions/workflows/docker-tests.yml/badge.svg)](https://github.com/sunilgentyala/animated-video-mcp/actions/workflows/docker-tests.yml)
+[![Cross-platform tests](https://github.com/sunilgentyala/animated-video-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/sunilgentyala/animated-video-mcp/actions/workflows/tests.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
+![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-555)
+
+<img src="docs/assets/demo.gif" alt="Demo: six rendered scenes (Plan, Approve, Animate, Verify, Review, Deliver) produced by this renderer" width="560" />
+
+<sub>Frames cut from a real 180 second render of this project, produced by the renderer itself.</sub>
 
 Maintained by [Sunil Gentyala](https://github.com/sunilgentyala)
 </div>
 
+## Highlights
+
+- **Explicit storyboards in, narrated MP4 out.** 180 to 240 seconds, 6 to 24 scenes, 640x360 at 12 fps, English narration.
+- **Human in the loop.** Approval and final review are local owner CLI steps, deliberately not MCP tools.
+- **Verified before delivery.** Full-file decode, duration check, audio and video track check. No job completes on metadata alone.
+- **MCP over Streamable HTTP** with bearer authentication and short lived signed download links.
+- **Durable jobs** in SQLite with an exclusive worker lock.
+
 ## Status
 
-Python source is included in this branch. This is an early, constrained implementation—not a production-ready Perplexity plugin. It creates narrated English 2D token-tile animations from an explicit storyboard, not cinematic character footage or automatically researched articles.
+An early, constrained implementation. It creates narrated English 2D token-tile animations from a storyboard you write. It does not produce cinematic footage or research articles on its own, and it is not a production-ready Perplexity plugin.
 
-In the development session, 19 core/storage/security tests passed and a 180.043-second example passed full-file decoding. These are historical local results, not a CI result for this commit. MCP runtime, dependency installation, Docker, and Perplexity integration remain unverified. Three HTTP tests in the earlier separate package were skipped; they are not included in this source-only import. No complete human audiovisual review is claimed.
+| Area | Evidence |
+| --- | --- |
+| Unit, storage, security tests | 21 pass locally and in CI |
+| MCP initialization and tool calls over live HTTP | Covered by the test suite |
+| Linux container | Built and tested in CI (no network, read-only filesystem) |
+| Windows and macOS | Test suite runs in CI on Python 3.11 and 3.13 |
+| End-to-end render on Windows | 180.04 s H.264/AAC file, full-file decode passed |
+| Real Perplexity connector | Not yet tested |
+| Human audiovisual review | Not performed |
 
 ## Architecture
 
@@ -30,13 +55,21 @@ flowchart TD
 
 ## Install and test
 
-Linux (container) is the primary worker platform. Windows and macOS run the test suite in CI, and the Windows render path was exercised end to end with a 180 s job (full-file decode passed). Install Python 3.11+, FFmpeg with flite/libx264/AAC support, and DejaVu Sans.
+Requires Python 3.11+, FFmpeg with flite, libx264 and AAC, and a TrueType font.
+
+| Platform | Font used by default |
+| --- | --- |
+| Linux | DejaVu Sans |
+| macOS | Arial (system) |
+| Windows | `C:/Windows/Fonts/arial.ttf` |
+
+Set `VIDEO_FONT` to use another font.
 
 ```sh
 python -m venv .venv
-. .venv/bin/activate
+. .venv/bin/activate        # Windows: .venv/Scripts/activate
 pip install -e '.[test]'
-python -m unittest discover -s tests -v
+python -m pytest -q
 ```
 
 Dependencies are compatible ranges, not a resolved lockfile. Review and lock them before deployment. The server uses Python MCP SDK v1 APIs and deliberately excludes v2.
@@ -73,7 +106,7 @@ Generate two independent random secrets with `python -c 'import secrets; print(s
 uvicorn video_tool.server:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-Run `video-tool worker` separately, using the same VIDEO_DATA directory. The intended deployed MCP URL is `https://YOUR_HOST/mcp`, behind your HTTPS proxy. Authenticate using `Authorization: Bearer VIDEO_TOKEN`. This is static bearer authentication, not OAuth discovery. Validate SDK imports, ASGI lifespan, MCP initialization, tool calls, and real Perplexity connectivity before claiming compatibility.
+Run `video-tool worker` separately, using the same VIDEO_DATA directory. The intended deployed MCP URL is `https://YOUR_HOST/mcp`, behind your HTTPS proxy. Authenticate using `Authorization: Bearer VIDEO_TOKEN`. This is static bearer authentication, not OAuth discovery. MCP initialization and tool calls are tested over HTTP. Validate real Perplexity connectivity before claiming compatibility.
 
 Tools: `create_video_job`, `get_video_status`, `get_video_output`. Approval and final review are local-owner CLI operations, deliberately not MCP tools. Signed download links expire after five minutes and are bearer capabilities.
 
@@ -86,7 +119,7 @@ Tools: `create_video_job`, `get_video_status`, `get_video_output`. Approval and 
 | VIDEO_SIGNING_KEY | Separate signing secret; at least 32 characters |
 | VIDEO_PUBLIC_URL | External HTTPS origin with no path, query, or credentials |
 | VIDEO_ALLOWED_ORIGINS | Comma-separated exact origins; defaults to https://www.perplexity.ai |
-| VIDEO_FONT | Worker font path; defaults to system DejaVu Sans |
+| VIDEO_FONT | Worker font path; defaults to a system font per platform |
 
 ## Docker
 
@@ -97,11 +130,11 @@ docker run --rm --name sunil-video-api --env-file .env -e VIDEO_DATA=/data -p 12
 docker run --rm -v sunil-video-data:/data sunil-video:local video-tool --root /data worker
 ```
 
-Verify named-volume permissions for UID 10001. Approve/review using the CLI in the API container. Docker build has not been verified. Add TLS, proxy request/rate limits, CPU/memory/disk restrictions, and query-string redaction before public exposure.
+Verify named-volume permissions for UID 10001. Approve/review using the CLI in the API container. The image builds and its tests pass in CI. Add TLS, proxy request/rate limits, CPU/memory/disk restrictions, and query-string redaction before public exposure.
 
 ## Limitations and release gates
 
-No dashboard, checkpoint resume, render-time cancellation, automatic retention, multi-tenancy, OAuth, arbitrary choreography, multilingual narration, or cloud footage generation. Interrupted jobs are failed explicitly, not resumed. Generated motion and narration quality require human review. Filesystem checks and a pre-download hash do not eliminate races from a malicious local writer; trusted storage is required. Dependencies, runtime adapter tests, Docker, real MCP clients, Perplexity, and security review remain release gates.
+No dashboard, checkpoint resume, render-time cancellation, automatic retention, multi-tenancy, OAuth, arbitrary choreography, multilingual narration, or cloud footage generation. Interrupted jobs are failed explicitly, not resumed. Generated motion and narration quality require human review. Filesystem checks and a pre-download hash do not eliminate races from a malicious local writer; trusted storage is required. A real Perplexity connector test, dependency locking, human audiovisual review, and a security review remain release gates.
 
 `docs/ROADMAP.md`, `docs/GAPS.md`, and the earlier operating skill include historical planning text. Source-import items in them are superseded by this commit; reconcile the remaining roadmap as runtime validation proceeds.
 

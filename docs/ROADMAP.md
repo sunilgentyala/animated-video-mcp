@@ -2,7 +2,7 @@
 
 Maintainer: Sunil Gentyala. This is a roadmap, not a statement that the features below are shipped.
 
-## Milestone 1 — Import the original Python implementation
+## Milestone 1, Import the original Python implementation
 - Import the reviewed Python source package, example storyboard, tests, dependency files, Dockerfile, CI workflow, and operating skill.
 - Preserve the separation between original code and external dependencies.
 - Replace historical Agnes-adapter wording in the skill and gap checklist.
@@ -10,7 +10,7 @@ Maintainer: Sunil Gentyala. This is a roadmap, not a statement that the features
 
 Acceptance: a clean checkout contains the complete source and can execute the documented local workflow.
 
-## Milestone 2 — Reproduce local rendering evidence
+## Milestone 2, Reproduce local rendering evidence
 - Install and review dependencies in a supported Python environment.
 - Run core and storage tests; report skipped tests explicitly.
 - Render the included 180-second storyboard.
@@ -19,7 +19,7 @@ Acceptance: a clean checkout contains the complete source and can execute the do
 
 Acceptance: publish reproducible commands and results tied to the tested commit. Do not infer human review from automated media checks.
 
-## Milestone 3 — Validate MCP and protected delivery
+## Milestone 3, Validate MCP and protected delivery
 - Execute authentication, origin/host, tool-discovery, creation, and status tests.
 - Confirm MCP clients cannot approve their own rendering jobs.
 - Test signed links, expiration, changed artifacts, and unavailable output.
@@ -27,7 +27,7 @@ Acceptance: publish reproducible commands and results tied to the tested commit.
 
 Acceptance: a real MCP client completes the draft-to-reviewed-download workflow.
 
-## Milestone 4 — Deploy and verify Perplexity
+## Milestone 4, Deploy and verify Perplexity
 - Build the Docker image and review runtime permissions.
 - Configure HTTPS, independent secrets, resource limits, and safe logging.
 - Connect the actual deployed MCP endpoint to Perplexity.
