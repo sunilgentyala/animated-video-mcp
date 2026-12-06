@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as root:
     os.environ['VIDEO_TOKEN'] = secrets.token_hex(32)
     os.environ['VIDEO_SIGNING_KEY'] = secrets.token_hex(32)
     os.environ['VIDEO_PUBLIC_URL'] = 'https://video.example.com'
-    os.environ['VIDEO_ALLOWED_ORIGINS'] = 'https://www.perplexity.ai'
+    os.environ['VIDEO_ALLOWED_ORIGINS'] = 'https://trusted.example'
     from video_tool.server import app, mcp
     assert callable(app), 'ASGI app is not callable'
     assert mcp is not None, 'MCP server was not constructed'

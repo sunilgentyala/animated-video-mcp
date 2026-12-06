@@ -27,16 +27,16 @@ Acceptance: publish reproducible commands and results tied to the tested commit.
 
 Acceptance: a real MCP client completes the draft-to-reviewed-download workflow.
 
-## Milestone 4, Deploy and verify Perplexity
+## Milestone 4, Deploy and verify with Claude Code
 - Build the Docker image and review runtime permissions.
 - Configure HTTPS, independent secrets, resource limits, and safe logging.
-- Connect the actual deployed MCP endpoint to Perplexity.
+- Connect the actual deployed MCP endpoint to Claude Code.
 - Exercise the complete workflow from that client.
 
-Acceptance: demonstrable Perplexity integration, not merely an SDK-compatible server.
+Acceptance: demonstrable Claude Code integration on the deployed endpoint, not merely an SDK-compatible server.
 
 ## Later work
 Additional animation templates, narration/timeline editing, a review dashboard, cancellation, checkpoint recovery, immutable artifact storage, retention, provider adapters, and stronger deployment security. Prioritize against tested user needs rather than adding empty directories or copying competitor feature lists.
 
 ## Release blockers
-Do not publish production-ready claims until source import, dependency resolution, runtime tests, Docker validation, Perplexity acceptance, audiovisual review, and security review have been completed and documented.
+Do not publish production-ready claims until source import, dependency resolution, runtime tests, Docker validation, Claude Code acceptance on the deployed endpoint, audiovisual review, and security review have been completed and documented.

@@ -19,7 +19,7 @@ if len(token)<32 or len(signing)<32 or token==signing:
     raise ValueError("Use two different random secrets of at least 32 characters")
 if u.scheme!="https" or not u.netloc or u.path or u.query or u.fragment or u.username or u.password:
     raise ValueError("VIDEO_PUBLIC_URL must be a credential-free HTTPS origin")
-allowed=set(os.getenv("VIDEO_ALLOWED_ORIGINS","https://www.perplexity.ai").split(","))
+allowed={o.strip() for o in os.getenv("VIDEO_ALLOWED_ORIGINS","").split(",") if o.strip()}
 mcp=FastMCP("Sunil Animated Video",stateless_http=True,json_response=True,
     transport_security=TransportSecuritySettings(
         enable_dns_rebinding_protection=True,

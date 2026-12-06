@@ -58,7 +58,7 @@ async def exercise():
             assert response.status_code == 403, response.status_code
         headers = {
             'Authorization': 'Bearer ' + os.environ['VIDEO_TOKEN'],
-            'Origin': 'https://www.perplexity.ai',
+            'Origin': 'https://trusted.example',
         }
         async with asyncio.timeout(25):
             async with httpx.AsyncClient(
@@ -113,7 +113,7 @@ with tempfile.TemporaryDirectory() as root:
     os.environ['VIDEO_TOKEN'] = secrets.token_hex(32)
     os.environ['VIDEO_SIGNING_KEY'] = secrets.token_hex(32)
     os.environ['VIDEO_PUBLIC_URL'] = 'https://video.example.com'
-    os.environ['VIDEO_ALLOWED_ORIGINS'] = 'https://www.perplexity.ai'
+    os.environ['VIDEO_ALLOWED_ORIGINS'] = 'https://trusted.example'
     asyncio.run(exercise())
 '''
 

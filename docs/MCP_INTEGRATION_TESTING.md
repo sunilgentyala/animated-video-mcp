@@ -32,4 +32,4 @@ Or, after installing the package locally, run `python -m unittest discover -s te
 
 ## Limits and validation status
 
-This is a local integration test, not proof of remote deployment, OAuth, HTTPS proxy behavior, Perplexity interoperability, media rendering, or successful reviewed downloads. The existing server is stateless; the test does not require a persistent MCP session ID. The test has not been executed in the assistant environment because the runtime dependencies and Docker are unavailable. A CI run must establish the actual result. This document extends the earlier scope described in CONTAINER_TESTING.md.
+This is a local integration test, not proof of remote deployment, OAuth, HTTPS proxy behavior, interoperability with clients other than Claude Code, media rendering, or successful reviewed downloads. The existing server is stateless; the test does not require a persistent MCP session ID. The test has not been executed in the assistant environment because the runtime dependencies and Docker are unavailable. A CI run must establish the actual result. This document extends the earlier scope described in CONTAINER_TESTING.md.

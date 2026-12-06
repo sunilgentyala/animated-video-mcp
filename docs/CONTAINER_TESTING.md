@@ -17,7 +17,7 @@ The test container needs no ports, host mounts, API keys, or .env file. Temporar
 
 The default command discovers the existing core/storage/security tests and the new server-startup smoke test. The smoke test uses an isolated Python subprocess to import the installed application with actual MCP/Starlette dependencies and temporary configuration. Missing dependencies or incompatible SDK APIs fail the test rather than being mocked or skipped.
 
-This test constructs the ASGI application but does not start an HTTP listener or exercise ASGI lifespan, MCP initialization, tool discovery, authenticated HTTP requests, rendering, downloads, or Perplexity connectivity. Those need integration tests; passing this suite is not a production-readiness claim.
+This test constructs the ASGI application but does not start an HTTP listener or exercise ASGI lifespan, MCP initialization, tool discovery, authenticated HTTP requests, rendering, downloads, or client connectivity. Those need integration tests; passing this suite is not a production-readiness claim.
 
 To run only the startup smoke test:
 

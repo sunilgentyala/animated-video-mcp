@@ -27,7 +27,7 @@ Maintained by [Sunil Gentyala](https://github.com/sunilgentyala)
 
 ## Status
 
-An early, constrained implementation. It creates narrated English 2D token-tile animations from a storyboard you write. It does not produce cinematic footage or research articles on its own, and it is not a production-ready Perplexity plugin.
+An early, constrained implementation. It creates narrated English 2D token-tile animations from a storyboard you write. It does not produce cinematic footage or research articles on its own, and it is not production ready.
 
 | Area | Evidence |
 | --- | --- |
@@ -36,7 +36,7 @@ An early, constrained implementation. It creates narrated English 2D token-tile 
 | Linux container | Built and tested in CI (no network, read-only filesystem) |
 | Windows and macOS | Test suite runs in CI on Python 3.11 and 3.13 |
 | End-to-end render on Windows | 180.04 s H.264/AAC file, full-file decode passed |
-| Real Perplexity connector | Not yet tested |
+| Claude Code as MCP client | Tested: created a job, read status, and fetched a signed download link over HTTP; the link served an MP4 that fully decodes |
 | Human audiovisual review | Not performed |
 
 ## Architecture
@@ -106,7 +106,15 @@ Generate two independent random secrets with `python -c 'import secrets; print(s
 uvicorn video_tool.server:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-Run `video-tool worker` separately, using the same VIDEO_DATA directory. The intended deployed MCP URL is `https://YOUR_HOST/mcp`, behind your HTTPS proxy. Authenticate using `Authorization: Bearer VIDEO_TOKEN`. This is static bearer authentication, not OAuth discovery. MCP initialization and tool calls are tested over HTTP. Validate real Perplexity connectivity before claiming compatibility.
+Run `video-tool worker` separately, using the same VIDEO_DATA directory. The intended deployed MCP URL is `https://YOUR_HOST/mcp`, behind your HTTPS proxy. Authenticate using `Authorization: Bearer VIDEO_TOKEN`. This is static bearer authentication, not OAuth discovery. MCP initialization and tool calls are tested over HTTP, including from Claude Code (see below).
+
+### Use with Claude Code
+
+```sh
+claude mcp add --transport http animated-video http://127.0.0.1:8000/mcp \n  --header "Authorization: Bearer $VIDEO_TOKEN"
+```
+
+Ask Claude Code to create a video job from a storyboard. Approve and review locally with `video-tool`, then ask it for the output link.
 
 Tools: `create_video_job`, `get_video_status`, `get_video_output`. Approval and final review are local-owner CLI operations, deliberately not MCP tools. Signed download links expire after five minutes and are bearer capabilities.
 
@@ -118,7 +126,7 @@ Tools: `create_video_job`, `get_video_status`, `get_video_output`. Approval and 
 | VIDEO_TOKEN | API secret; at least 32 characters |
 | VIDEO_SIGNING_KEY | Separate signing secret; at least 32 characters |
 | VIDEO_PUBLIC_URL | External HTTPS origin with no path, query, or credentials |
-| VIDEO_ALLOWED_ORIGINS | Comma-separated exact origins; defaults to https://www.perplexity.ai |
+| VIDEO_ALLOWED_ORIGINS | Optional comma-separated browser origins; empty by default. Claude Code sends no Origin header, so it needs none |
 | VIDEO_FONT | Worker font path; defaults to a system font per platform |
 
 ## Docker
@@ -134,7 +142,7 @@ Verify named-volume permissions for UID 10001. Approve/review using the CLI in t
 
 ## Limitations and release gates
 
-No dashboard, checkpoint resume, render-time cancellation, automatic retention, multi-tenancy, OAuth, arbitrary choreography, multilingual narration, or cloud footage generation. Interrupted jobs are failed explicitly, not resumed. Generated motion and narration quality require human review. Filesystem checks and a pre-download hash do not eliminate races from a malicious local writer; trusted storage is required. A real Perplexity connector test, dependency locking, human audiovisual review, and a security review remain release gates.
+No dashboard, checkpoint resume, render-time cancellation, automatic retention, multi-tenancy, OAuth, arbitrary choreography, multilingual narration, or cloud footage generation. Interrupted jobs are failed explicitly, not resumed. Generated motion and narration quality require human review. Filesystem checks and a pre-download hash do not eliminate races from a malicious local writer; trusted storage is required. Dependency locking, human audiovisual review, and a security review remain release gates.
 
 `docs/ROADMAP.md`, `docs/GAPS.md`, and the earlier operating skill include historical planning text. Source-import items in them are superseded by this commit; reconcile the remaining roadmap as runtime validation proceeds.
 
