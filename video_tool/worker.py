@@ -1,11 +1,21 @@
-import fcntl
+import sys
 import time
 from .render import render
 from .security import artifact_path
 
+def _lock_exclusive(handle):
+    # Non-blocking exclusive lock; raises OSError if another worker holds it.
+    if sys.platform == "win32":
+        import msvcrt
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
 def worker(store, once=False):
     with open(store.root/"worker.lock","a") as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        _lock_exclusive(lock)
         store.recover()
         while True:
             for jid in store.pending():

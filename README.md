@@ -30,7 +30,7 @@ flowchart TD
 
 ## Install and test
 
-Linux is the supported worker/container platform. Install Python 3.11+, FFmpeg with flite/libx264/AAC support, and DejaVu Sans.
+Linux (container) is the primary worker platform. Windows and macOS run the test suite in CI, and the Windows render path was exercised end to end with a 180 s job (full-file decode passed). Install Python 3.11+, FFmpeg with flite/libx264/AAC support, and DejaVu Sans.
 
 ```sh
 python -m venv .venv

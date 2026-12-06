@@ -45,11 +45,21 @@ def verify(path, target):
             "sha256":digest_file(path),"full_decode_passed":True,
             "human_review":"not_performed","animation_quality_verified":False}
 
+FONT_CANDIDATES = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+    "/Library/Fonts/Arial Unicode.ttf",
+    "/System/Library/Fonts/Supplemental/Arial.ttf",
+    "C:/Windows/Fonts/arial.ttf",
+)
+
 def font(size):
-    candidate = os.getenv("VIDEO_FONT", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-    if not Path(candidate).is_file():
-        raise ValueError("Install DejaVu Sans or configure VIDEO_FONT")
-    return ImageFont.truetype(candidate,size)
+    configured = os.getenv("VIDEO_FONT")
+    candidates = (configured,) if configured else FONT_CANDIDATES
+    for candidate in candidates:
+        if Path(candidate).is_file():
+            return ImageFont.truetype(candidate,size)
+    raise ValueError("Install DejaVu Sans or configure VIDEO_FONT")
 
 def render(spec, directory):
     spec = validate(spec)
