@@ -1,0 +1,43 @@
+name: publish
+# Publishes to PyPI when a GitHub release is published. Uses PyPI trusted publishing
+# (OIDC), so no API token is stored in this repo.
+#
+# One-time setup on pypi.org (account owner only):
+#   Account settings > Publishing > Add a pending publisher
+#   PyPI project name: sunil-animated-video-mcp | Owner: sunilgentyala | Repository: animated-video-mcp
+#   Workflow name: publish.yml | Environment name: pypi
+on:
+  release:
+    types: [published]
+  # releases created by the release workflow use GITHUB_TOKEN and do not fire the trigger
+  # above, so run this manually from the Actions tab after the pypi.org setup
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

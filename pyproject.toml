@@ -5,13 +5,30 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sunil-animated-video-mcp"
 version = "0.1.0"
-description = "Original local motion-graphics renderer and MCP job service"
+description = "Original local motion-graphics renderer and MCP job service with owner approval and verified MP4 delivery"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+keywords = ["mcp", "model-context-protocol", "claude-code", "video", "animation", "ffmpeg"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Video",
+]
 requires-python = ">=3.11"
 authors = [{name = "Sunil Gentyala"}]
 dependencies = ["Pillow>=10,<13", "mcp>=1.28,<2", "uvicorn>=0.30,<1"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
+
+[project.urls]
+Homepage = "https://github.com/sunilgentyala/animated-video-mcp"
+Issues = "https://github.com/sunilgentyala/animated-video-mcp/issues"
 
 [project.scripts]
 video-tool = "video_tool.cli:main"

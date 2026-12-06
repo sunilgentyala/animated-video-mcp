@@ -1,5 +1,5 @@
 <div align="center">
-<img src="docs/assets/banner.svg" alt="Animated Video MCP: Plan. Animate. Verify. Deliver." width="100%" />
+<img src="https://raw.githubusercontent.com/sunilgentyala/animated-video-mcp/main/docs/assets/banner.svg" alt="Animated Video MCP: Plan. Animate. Verify. Deliver." width="100%" />
 
 # Animated Video MCP
 
@@ -10,7 +10,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
 ![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-555)
 
-<img src="docs/assets/demo.gif" alt="Demo: six rendered scenes (Plan, Approve, Animate, Verify, Review, Deliver) produced by this renderer" width="560" />
+<img src="https://raw.githubusercontent.com/sunilgentyala/animated-video-mcp/main/docs/assets/demo.gif" alt="Demo: six rendered scenes (Plan, Approve, Animate, Verify, Review, Deliver) produced by this renderer" width="560" />
 
 <sub>Frames cut from a real 180 second render of this project, produced by the renderer itself.</sub>
 
@@ -56,6 +56,14 @@ flowchart TD
 ## Install and test
 
 Requires Python 3.11+, FFmpeg with flite, libx264 and AAC, and a TrueType font.
+
+From PyPI (provides the `video-tool` command and the server):
+
+```sh
+pipx install sunil-animated-video-mcp
+```
+
+From source:
 
 | Platform | Font used by default |
 | --- | --- |
@@ -148,4 +156,4 @@ No dashboard, checkpoint resume, render-time cancellation, automatic retention, 
 
 ## Attribution
 
-Original application code maintained by Sunil Gentyala. No upstream application code is vendored. Dependencies retain their own applicable notices and licenses. No project license is granted by this README. No AI co-author trailer is added; verify actual commit metadata separately.
+Original application code maintained by Sunil Gentyala. No upstream application code is vendored. Dependencies retain their own applicable notices and licenses. Licensed under the Apache License 2.0 (see `LICENSE`). No AI co-author trailer is added; verify actual commit metadata separately.
